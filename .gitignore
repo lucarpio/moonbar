@@ -1,0 +1,14 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.bak
+*.swp
+*~
+.vscode/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated previews
+*_preview.png

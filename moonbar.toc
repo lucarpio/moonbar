@@ -1,0 +1,19 @@
+## Interface: 16001
+## AllowLoadGameType: standard, camelot
+## Title: |cffc099ffMoonbar|r
+## Notes: Replaces Rogue combo points on TargetFrame with glowing silver/violet crescent moons and styles the Energy bar in a cosmic violet theme.
+## Notes-esES: Reemplaza los puntos de combo del Picaro en TargetFrame por lunas crecientes plateadas/violetas brillantes y estiliza la barra de Energia en tono violeta cosmico.
+## Notes-esMX: Reemplaza los puntos de combo del Picaro en TargetFrame por lunas crecientes plateadas/violetas brillantes y estiliza la barra de Energia en tono violeta cosmico.
+## OptionalDeps: Skycoat
+## Author: Moonbar
+## Version: 1.0.0
+## IconTexture: Interface\AddOns\moonbar\Media\MoonActive
+## SavedVariables: MoonbarDB
+## SavedVariablesPerCharacter: MoonbarCharDB
+
+Compat.lua
+Database.lua
+EnergyBar.lua
+ComboMoons.lua
+Config.lua
+Core.lua
