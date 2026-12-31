@@ -1,52 +1,61 @@
 # Moonbar
 
-Addon ligero **solo para Rogue** en **World of Warcraft: Forever** (`Interface: 16001`) que oculta los puntos de combo rojos del `TargetFrame` y dibuja **5 lunas crecientes** plateadas/violetas brillantes (alineadas horizontalmente sobre la barra del enemigo o en el arco clásico alrededor del retrato), además de estilizar la barra de Energía en tono violeta cósmico con brillo y chispa.
+A lightweight **Rogue-only** addon for **World of Warcraft: Forever** (`Interface: 16001`) that replaces the default red combo points on `TargetFrame` with glowing silver/lavender crescent moons (horizontally above the enemy bar or in a non-overlapping arc around the portrait) and styles the Energy bar in a cosmic violet nebula theme with glow and an edge spark.
 
-## Características
+## Features
 
-- **Solo Rogue:** En cualquier otra clase no se engancha a ningún frame de Blizzard ni registra eventos de combate/unidad.
-- **Dos modos de posición (`MoonbarComboArc`):**
-  - **`Above Bar` (por defecto):** Las 5 lunas alineadas **horizontalmente** de izquierda a derecha justo encima de la barra de nombre/vida del enemigo (`TargetFrame`), con sliders de *Vertical Offset*, *Horizontal Offset* y *Moon Spacing*.
-  - **`Around Portrait`:** Las 5 lunas en un **arco circular dinámico alrededor del retrato** cuyo radio y ángulo se expanden automáticamente al crecer el tamaño de las lunas para evitar superposiciones. En este modo los sliders *Vertical Offset*, *Horizontal Offset* y *Moon Spacing* quedan desactivados.
-- **Lunas suaves a cualquier tamaño y animadas:**
-  - Oculta los puntos rojos nativos (`ComboFrame`, `ComboPoint1..5`, `RogueComboPointBarFrame`, `ComboPointPlayerFrame`) usando `SetAlpha(0)` + texturas invisibles con hooks protegidos (cero *taint* en combate).
-  - Incluye 3 niveles de textura prefiltrados (**`128x128`**, **`64x64`** y **`32x32`** BGRA `.tga` generados desde el render `1024x1024` de Nano Banana) con filtrado `TRILINEAR` y sin *pixel grid snapping* para evitar pixelación incluso en tamaños pequeños.
-  - Al seleccionar un enemigo atacable muestra las 5 lunas oscuras con borde metálico plateado y las enciende de izquierda a derecha con **fade-in suave + pop de escala + destello estelar** (y **fade-out suave** al gastar puntos).
-  - Compatible con *Secret Values* del cliente 12.0 / Forever (respaldo leyendo `Highlight:IsShown()`).
-- **Barra de Energía violeta cósmica con glow y chispa:**
-  - Nebulosa de alto contraste (`Media/EnergyFill.tga`) + capa de brillo aditivo (`Media/EnergyGlow.tga`) sobre fondo obsidiana-violeta.
-  - Chispa vertical brillante (`Media/EnergySpark.tga`) sobre el borde derecho de `GetStatusBarTexture()` sin aritmética sobre valores protegidos y sin recorte al 100%.
-  - Restaura el aspecto nativo si el recurso deja de ser Energía (p. ej. vehículos) y vuelve a aplicar el tema al regresar.
-- **Menú de configuración (`/moonbar` o `/mb`):**
-  - Sliders horizontales, checkboxes, selector de posición (`Above Bar` / `Around Portrait`) y botón de cierre **100% propios** (sin depender de plantillas XML ausentes en 12.0 / Forever).
-- **Compatible con Skycoat:** No mueve, redimensiona ni reancla `PlayerFrame`, `TargetFrame` ni `ManaBar`.
+- **Rogue-only:** On any other class, Moonbar does not hook Blizzard frames or register combat/unit events.
+- **Two layout modes (`MoonbarComboArc`):**
+  - **`Above Bar` (default):** All 5 crescent moons aligned **horizontally** left-to-right above the enemy's name/health bar (`TargetFrame`), with sliders for *Vertical Offset*, *Horizontal Offset*, and *Moon Spacing*.
+  - **`Around Portrait`:** All 5 crescent moons in a **dynamic circular arc around the target portrait** whose radius and angular spacing scale automatically with moon size to prevent overlap. Bar-only offset/spacing sliders are disabled in this mode.
+- **Smooth moons and animations:**
+  - Completely hides Blizzard's default red dots (`ComboFrame`, `ComboPoint1..5`, `RogueComboPointBarFrame`, `ComboPointPlayerFrame`) using `SetAlpha(0)` and invisible texture hooks (zero combat taint).
+  - Includes 3 pre-filtered mip-tier textures (`128x128`, `64x64`, and `32x32` 32-bit BGRA `.tga`) with `TRILINEAR` filtering and pixel-grid snapping disabled so moons stay crisp even at smaller sizes.
+  - Shows all 5 dark silver-rimmed empty moons when targeting an attackable enemy, igniting left-to-right with a smooth **fade-in + scale pop + star flare**, and smoothly **fading out** when spent.
+  - Compatible with WoW 12.0 / Forever *Secret Values* (including a safe fallback reading native `Highlight:IsShown()`).
+- **Cosmic violet Energy bar with glow & spark:**
+  - High-contrast nebula texture (`Media/EnergyFill.tga`) plus an additive inner glow overlay (`Media/EnergyGlow.tga`) over a dark obsidian-violet backdrop.
+  - Bright vertical edge spark (`Media/EnergySpark.tga`) anchored to the right edge of `GetStatusBarTexture()` with no arithmetic on protected values and no clipping at 100% energy.
+  - Restores Blizzard's native bar style on non-Energy resources (such as vehicles) and re-applies Moonbar when returning to Energy.
+- **Self-contained settings menu (`/moonbar` or `/mb`):**
+  - Custom horizontal sliders, checkboxes, layout selector (`Above Bar` / `Around Portrait`), close button, and a **live inline preview box** — zero dependency on legacy XML templates.
+  - Closing the menu or entering combat automatically stops the floating preview.
+- **Skycoat compatible:** Never moves, resizes, or re-anchors `PlayerFrame`, `TargetFrame`, or `ManaBar`.
 
-## Instalación (WoW Forever)
+## Installation (WoW Forever)
 
-1. Copia (o haz *junction* de) la carpeta `moonbar` dentro de:
+### Option 1: Release ZIP (Recommended)
+1. Download `moonbar-v1.0.0.zip` from the [latest release](https://github.com/lucarpio/moonbar/releases/latest).
+2. Extract the `moonbar` folder directly into:
    ```text
-   World of Warcraft\_forever_\Interface\AddOns\moonbar
+   World of Warcraft\_forever_\Interface\AddOns\
    ```
-2. Reinicia el juego o ejecuta `/reload`.
+3. Restart the game or run `/reload`.
 
-## Comandos (`/moonbar` o `/mb`)
+### Option 2: Git Clone
+```bash
+cd "World of Warcraft/_forever_/Interface/AddOns"
+git clone https://github.com/lucarpio/moonbar.git
+```
 
-- `/moonbar` o `/moonbar config` — Abre/cierra la ventana de configuración.
-- `/moonbar layout <bar|portrait>` — Cambia entre fila horizontal sobre la barra o arco alrededor del retrato.
-- `/moonbar preview` — Activa/desactiva una vista previa de **4/5 lunas** (funciona incluso sin objetivo seleccionado, fuera de combate).
-- `/moonbar scale <0.6-2.0>` — Ajusta el tamaño de las lunas.
-- `/moonbar offset <x> <y>` — Ajusta el desplazamiento horizontal y vertical en modo `bar`.
-- `/moonbar spacing <14-68>` — Ajusta la separación entre lunas en modo `bar`.
-- `/moonbar energy <#RRGGBB>` — Cambia el color de la barra de Energía.
-- `/moonbar glow <#RRGGBB>` — Cambia el color del halo de las lunas.
-- `/moonbar moon <#RRGGBB>` — Cambia el tinte de las lunas activas.
-- `/moonbar spark` — Activa/desactiva la chispa vertical de la barra de Energía.
-- `/moonbar pulse` — Activa/desactiva el pulso suave del halo lunar.
-- `/moonbar empty` — Muestra/oculta las 5 lunas oscuras al tener un objetivo atacable con 0 puntos.
-- `/moonbar reset` — Restaura la configuración por defecto.
-- `/moonbar help` — Muestra la lista de comandos.
+## Slash Commands (`/moonbar` or `/mb`)
 
-## Pruebas offline
+- `/moonbar` or `/moonbar config` — Toggle the settings window.
+- `/moonbar layout <bar|portrait>` — Switch between horizontal bar row or circular portrait arc.
+- `/moonbar preview` — Toggle the 4/5 moon preview (works even with no target selected, out of combat).
+- `/moonbar scale <0.6-2.0>` — Adjust moon size.
+- `/moonbar offset <x> <y>` — Adjust horizontal and vertical offset in `bar` mode.
+- `/moonbar spacing <14-68>` — Adjust spacing between moons in `bar` mode.
+- `/moonbar energy <#RRGGBB>` — Set the Energy bar color.
+- `/moonbar glow <#RRGGBB>` — Set the moon outer glow color.
+- `/moonbar moon <#RRGGBB>` — Set the active moon tint color.
+- `/moonbar spark` — Toggle the vertical Energy bar spark.
+- `/moonbar pulse` — Toggle the soft moon glow pulse animation.
+- `/moonbar empty` — Toggle showing dark empty moons at 0 combo points on attackable targets.
+- `/moonbar reset` — Restore default settings.
+- `/moonbar help` — Print the command list.
+
+## Offline Tests
 
 ```bash
 luac -p Compat.lua Database.lua EnergyBar.lua ComboMoons.lua Config.lua Core.lua tests/run_tests.lua
